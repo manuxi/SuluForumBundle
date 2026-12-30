@@ -1,0 +1,85 @@
+{% extends sulu_forum_base_template %}
+
+{% block title %}{{ category.name }} – {{ 'forum.title'|trans({}, 'sulu_forum') }}{% endblock %}
+
+{% block content %}
+    <div class="forum forum-category">
+        <nav aria-label="{{ 'forum.breadcrumb'|trans({}, 'sulu_forum') }}">
+            <a href="{{ path('sulu_forum_index') }}">{{ 'forum.title'|trans({}, 'sulu_forum') }}</a>
+            {% if category.parent %}
+                › <a href="{{ path('sulu_forum_category', {slug: category.parent.slug}) }}">{{ category.parent.name }}</a>
+            {% endif %}
+        </nav>
+
+        <h1>{{ category.name }}</h1>
+        {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+
+        {% if children|length > 0 %}
+            <ul class="forum-subcategories">
+                {% for child in children %}
+                    <li>
+                        <a href="{{ path('sulu_forum_category', {slug: child.slug}) }}">{{ child.name }}</a>
+                        ({{ statistics[child.id].topics }})
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if is_granted('sulu_forum.topic.create', category) %}
+            <p><a href="{{ path('sulu_forum_topic_new', {slug: category.slug}) }}" class="forum-button">{{ 'forum.new_topic'|trans({}, 'sulu_forum') }}</a></p>
+        {% elseif category.closed %}
+            <p>{{ 'forum.category_closed'|trans({}, 'sulu_forum') }}</p>
+        {% elseif app.user %}
+            <p><a href="{{ path('sulu_forum_profile', {return: path('sulu_forum_category', {slug: category.slug})}) }}">{{ 'forum.choose_name_first'|trans({}, 'sulu_forum') }}</a></p>
+        {% else %}
+            <p>{{ 'forum.login_to_write'|trans({}, 'sulu_forum') }}</p>
+        {% endif %}
+
+        <p class="forum-sort">
+            {{ 'forum.sort_by'|trans({}, 'sulu_forum') }}:
+            {% for s in sorts %}
+                {% if s == sort %}
+                    <strong>{{ ('forum.sort.' ~ s.value)|trans({}, 'sulu_forum') }}</strong>
+                {% else %}
+                    <a href="{{ path('sulu_forum_category', {slug: category.slug, sort: s.value}) }}">{{ ('forum.sort.' ~ s.value)|trans({}, 'sulu_forum') }}</a>
+                {% endif %}
+            {% endfor %}
+        </p>
+
+        {% if topics.items|length == 0 %}
+            <p>{{ 'forum.no_topics'|trans({}, 'sulu_forum') }}</p>
+        {% else %}
+            <table class="forum-topics">
+                <thead>
+                <tr>
+                    <th scope="col">{{ 'forum.topic'|trans({}, 'sulu_forum') }}</th>
+                    <th scope="col">{{ 'forum.replies'|trans({}, 'sulu_forum') }}</th>
+                    <th scope="col">{{ 'forum.views'|trans({}, 'sulu_forum') }}</th>
+                    <th scope="col">{{ 'forum.last_activity'|trans({}, 'sulu_forum') }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for topic in topics.items %}
+                    <tr>
+                        <th scope="row">
+                            {% if topic.pinned %}<span title="{{ 'forum.pinned'|trans({}, 'sulu_forum') }}">📌</span>{% endif %}
+                            <a href="{{ path('sulu_forum_topic', {id: topic.id, slug: topic.slug}) }}">{{ topic.title }}</a>
+                            {% if topic.question %}<small>[{{ (topic.solved ? 'forum.solved' : 'forum.question')|trans({}, 'sulu_forum') }}]</small>{% endif %}
+                            {% if topic.locked %}<small>[{{ 'forum.locked'|trans({}, 'sulu_forum') }}]</small>{% endif %}
+                            <br><small>{{ 'forum.by'|trans({}, 'sulu_forum') }} {{ topic|forum_author }}</small>
+                        </th>
+                        <td>{{ topic.replyCount }}</td>
+                        <td>{{ topic.viewCount }}</td>
+                        <td>
+                            {{ topic.lastPostAt|date('d.m.Y H:i') }}
+                            {% if topic.lastPostAuthorName %}<br><small>{{ 'forum.by'|trans({}, 'sulu_forum') }} {{ topic.lastPostAuthorName }}</small>{% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            {% include '@SuluForum/partials/_pagination.html.twig' with {pager: topics, route: 'sulu_forum_category', route_params: {slug: category.slug, sort: sort.value}} %}
+        {% endif %}
+    </div>
+{% endblock %}

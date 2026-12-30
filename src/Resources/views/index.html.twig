@@ -1,0 +1,46 @@
+{% extends sulu_forum_base_template %}
+
+{% block title %}{{ 'forum.title'|trans({}, 'sulu_forum') }}{% endblock %}
+
+{% block content %}
+    <div class="forum forum-index">
+        <h1>{{ 'forum.title'|trans({}, 'sulu_forum') }}</h1>
+
+        {% if categories|length == 0 %}
+            <p>{{ 'forum.no_categories'|trans({}, 'sulu_forum') }}</p>
+        {% else %}
+            <table class="forum-categories">
+                <thead>
+                <tr>
+                    <th scope="col">{{ 'forum.category'|trans({}, 'sulu_forum') }}</th>
+                    <th scope="col">{{ 'forum.topics'|trans({}, 'sulu_forum') }}</th>
+                    <th scope="col">{{ 'forum.posts'|trans({}, 'sulu_forum') }}</th>
+                    <th scope="col">{{ 'forum.last_activity'|trans({}, 'sulu_forum') }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for category in categories %}
+                    {% set stats = statistics[category.id] %}
+                    <tr>
+                        <th scope="row">
+                            <a href="{{ path('sulu_forum_category', {slug: category.slug}) }}">{{ category.name }}</a>
+                            {% if category.closed %}<small>({{ 'forum.closed'|trans({}, 'sulu_forum') }})</small>{% endif %}
+                            {% if category.description %}<br><small>{{ category.description }}</small>{% endif %}
+                            {% if children[category.id]|length > 0 %}
+                                <ul class="forum-subcategories">
+                                    {% for child in children[category.id] %}
+                                        <li><a href="{{ path('sulu_forum_category', {slug: child.slug}) }}">{{ child.name }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </th>
+                        <td>{{ stats.topics }}</td>
+                        <td>{{ stats.posts }}</td>
+                        <td>{% if stats.lastPostAt %}{{ stats.lastPostAt|date('d.m.Y H:i') }}{% else %}–{% endif %}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

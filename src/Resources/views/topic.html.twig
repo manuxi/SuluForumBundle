@@ -1,0 +1,91 @@
+{% extends sulu_forum_base_template %}
+
+{% block title %}{{ topic.title }} – {{ topic.category.name }}{% endblock %}
+
+{% block content %}
+    <div class="forum forum-topic">
+        <nav aria-label="{{ 'forum.breadcrumb'|trans({}, 'sulu_forum') }}">
+            <a href="{{ path('sulu_forum_index') }}">{{ 'forum.title'|trans({}, 'sulu_forum') }}</a>
+            › <a href="{{ path('sulu_forum_category', {slug: topic.category.slug}) }}">{{ topic.category.name }}</a>
+        </nav>
+
+        <h1>{{ topic.title }}</h1>
+        <p class="forum-meta">
+            {% if topic.question %}
+                {{ (topic.solved ? 'forum.solved' : 'forum.question')|trans({}, 'sulu_forum') }} ·
+            {% endif %}
+            {% if topic.locked %}{{ 'forum.locked'|trans({}, 'sulu_forum') }} · {% endif %}
+            {{ 'forum.by'|trans({}, 'sulu_forum') }} {{ topic|forum_author }},
+            {{ topic.createdAt|date('d.m.Y H:i') }}
+        </p>
+
+        {% include '@SuluForum/partials/_errors.html.twig' %}
+
+        {% if topic.bestPost and posts.page == 1 and not topic.bestPost.first %}
+            <p class="forum-best-link"><a href="#post-{{ topic.bestPost.id }}">{{ 'forum.jump_to_solution'|trans({}, 'sulu_forum') }}</a></p>
+        {% endif %}
+
+        {% for post in posts.items %}
+            <article class="forum-post{% if topic.bestPost and topic.bestPost.id == post.id %} forum-post-best{% endif %}" id="post-{{ post.id }}">
+                <header>
+                    <strong>{{ post|forum_author }}</strong>
+                    <time datetime="{{ post.createdAt|date('c') }}">{{ post.createdAt|date('d.m.Y H:i') }}</time>
+                    {% if topic.bestPost and topic.bestPost.id == post.id %}
+                        <span class="forum-badge">✔ {{ 'forum.solution'|trans({}, 'sulu_forum') }}</span>
+                    {% endif %}
+                </header>
+
+                <div class="forum-post-body">{{ post|forum_post_html }}</div>
+
+                <footer>
+                    {% if post.editedAt %}
+                        <small>{{ 'forum.edited_at'|trans({'%date%': post.editedAt|date('d.m.Y H:i')}, 'sulu_forum') }}</small>
+                    {% endif %}
+                    {% if is_granted('sulu_forum.post.edit', post) %}
+                        <a href="{{ path('sulu_forum_post_edit', {id: post.id}) }}">{{ 'forum.edit'|trans({}, 'sulu_forum') }}</a>
+                    {% endif %}
+                    {% if not post.first and is_granted('sulu_forum.topic.solve', topic) and (not topic.bestPost or topic.bestPost.id != post.id) %}
+                        <form method="post" action="{{ path('sulu_forum_topic_solve', {id: topic.id}) }}" class="forum-inline-form">
+                            <input type="hidden" name="_token" value="{{ csrf_token(solve_csrf_id) }}">
+                            <input type="hidden" name="post" value="{{ post.id }}">
+                            {{ forum_form_guard() }}
+                            <button type="submit">{{ 'forum.mark_solved'|trans({}, 'sulu_forum') }}</button>
+                        </form>
+                    {% endif %}
+                </footer>
+            </article>
+        {% endfor %}
+
+        {% include '@SuluForum/partials/_pagination.html.twig' with {pager: posts, route: 'sulu_forum_topic', route_params: {id: topic.id, slug: topic.slug}} %}
+
+        {% if topic.solved and is_granted('sulu_forum.topic.solve', topic) %}
+            <form method="post" action="{{ path('sulu_forum_topic_solve', {id: topic.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token(solve_csrf_id) }}">
+                <input type="hidden" name="action" value="reopen">
+                {{ forum_form_guard() }}
+                <button type="submit">{{ 'forum.reopen'|trans({}, 'sulu_forum') }}</button>
+            </form>
+        {% endif %}
+
+        <section class="forum-reply" id="reply">
+            <h2>{{ 'forum.reply'|trans({}, 'sulu_forum') }}</h2>
+            {% if is_granted('sulu_forum.post.reply', topic) %}
+                <form method="post" action="{{ path('sulu_forum_topic_reply', {id: topic.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(reply_csrf_id) }}">
+                    {{ forum_form_guard() }}
+                    {% include '@SuluForum/partials/_editor.html.twig' with {body: draft, field_id: 'forum-reply-body', preview: preview} %}
+                    <p>
+                        <button type="submit" name="action" value="save">{{ 'forum.form.send'|trans({}, 'sulu_forum') }}</button>
+                        <button type="submit" name="action" value="preview" formnovalidate>{{ 'forum.form.show_preview'|trans({}, 'sulu_forum') }}</button>
+                    </p>
+                </form>
+            {% elseif topic.locked %}
+                <p>{{ 'forum.topic_locked'|trans({}, 'sulu_forum') }}</p>
+            {% elseif app.user %}
+                <p><a href="{{ path('sulu_forum_profile', {return: path('sulu_forum_topic', {id: topic.id, slug: topic.slug})}) }}">{{ 'forum.choose_name_first'|trans({}, 'sulu_forum') }}</a></p>
+            {% else %}
+                <p>{{ 'forum.login_to_write'|trans({}, 'sulu_forum') }}</p>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

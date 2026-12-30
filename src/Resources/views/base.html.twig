@@ -1,0 +1,17 @@
+{#
+    Minimal page shell of the forum. Override it in the application (templates/bundles/SuluForumBundle/base.html.twig)
+    or point the option "sulu_forum.base_template" to your layout. A layout needs the blocks "title" and "content".
+#}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|split('_')[0] }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ 'forum.title'|trans({}, 'sulu_forum') }}{% endblock %}</title>
+</head>
+<body>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

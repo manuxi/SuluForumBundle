@@ -1,0 +1,23 @@
+{% extends sulu_forum_base_template %}
+
+{% block title %}{{ 'forum.profile.title'|trans({}, 'sulu_forum') }}{% endblock %}
+
+{% block content %}
+    <div class="forum forum-profile">
+        <h1>{{ 'forum.profile.title'|trans({}, 'sulu_forum') }}</h1>
+        <p>{{ 'forum.profile.intro'|trans({}, 'sulu_forum') }}</p>
+
+        {% include '@SuluForum/partials/_errors.html.twig' %}
+
+        <form method="post" action="{{ path('sulu_forum_profile') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+            <input type="hidden" name="return" value="{{ return }}">
+            {{ forum_form_guard() }}
+            <p>
+                <label for="forum-display-name">{{ 'forum.profile.display_name'|trans({}, 'sulu_forum') }}</label><br>
+                <input id="forum-display-name" type="text" name="display_name" value="{{ name }}" maxlength="30" minlength="3" required>
+            </p>
+            <p><button type="submit">{{ 'forum.profile.save'|trans({}, 'sulu_forum') }}</button></p>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+sulu_media:
+    resource: "@SuluMediaBundle/Resources/config/routing_website.yaml"
+
+sulu_website:
+    resource: "@SuluWebsiteBundle/Resources/config/routing_website.yaml"
+
+sulu_forum:
+    resource: "@SuluForumBundle/Resources/config/routes_website.yaml"
+    prefix: /forum
+
+# The test application needs the routes the website firewall points to.
+login:
+    path: /login
+    controller: Manuxi\SuluForumBundle\Tests\App\LoginController
+
+logout:
+    path: /logout

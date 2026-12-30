@@ -1,0 +1,12 @@
+{# Expects: pager (Page), route, route_params #}
+{% if pager.pages > 1 %}
+    <nav class="forum-pagination" aria-label="{{ 'forum.pagination'|trans({}, 'sulu_forum') }}">
+        {% if pager.hasPrevious %}
+            <a href="{{ path(route, route_params|merge({page: pager.page - 1})) }}" rel="prev">{{ 'forum.previous'|trans({}, 'sulu_forum') }}</a>
+        {% endif %}
+        <span>{{ 'forum.page_of'|trans({'%page%': pager.page, '%pages%': pager.pages}, 'sulu_forum') }}</span>
+        {% if pager.hasNext %}
+            <a href="{{ path(route, route_params|merge({page: pager.page + 1})) }}" rel="next">{{ 'forum.next'|trans({}, 'sulu_forum') }}</a>
+        {% endif %}
+    </nav>
+{% endif %}

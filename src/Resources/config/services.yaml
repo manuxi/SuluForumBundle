@@ -1,0 +1,57 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    Manuxi\SuluForumBundle\Repository\:
+        resource: '../../Repository/*Repository.php'
+
+    Manuxi\SuluForumBundle\Content\ContentRenderer: ~
+
+    Manuxi\SuluForumBundle\Service\CounterUpdater: ~
+    Manuxi\SuluForumBundle\Service\ProfileService: ~
+    Manuxi\SuluForumBundle\Service\AccountAnonymizer: ~
+
+    Manuxi\SuluForumBundle\Service\AlwaysVisiblePolicy: ~
+    Manuxi\SuluForumBundle\Service\PostVisibilityPolicyInterface:
+        alias: Manuxi\SuluForumBundle\Service\AlwaysVisiblePolicy
+
+    Manuxi\SuluForumBundle\Service\PostLimiter:
+        arguments:
+            $minSecondsBetweenPosts: '%sulu_forum.limits.min_seconds_between_posts%'
+            $postsPerHour: '%sulu_forum.limits.posts_per_hour%'
+            $topicsPerDay: '%sulu_forum.limits.topics_per_day%'
+
+    Manuxi\SuluForumBundle\Service\ForumService:
+        arguments:
+            $maxBodyLength: '%sulu_forum.max_body_length%'
+
+    Manuxi\SuluForumBundle\Service\FormGuard:
+        arguments:
+            $secret: '%kernel.secret%'
+            $minSeconds: '%sulu_forum.limits.min_form_seconds%'
+
+    Manuxi\SuluForumBundle\Service\ScopeResolver:
+        arguments:
+            $defaultWebspace: '%sulu_forum.default_webspace%'
+
+    Manuxi\SuluForumBundle\Service\ForumHelper:
+        arguments:
+            $topicsPerPage: '%sulu_forum.page_size.topics%'
+            $postsPerPage: '%sulu_forum.page_size.posts%'
+
+    Manuxi\SuluForumBundle\Security\ForumVoter:
+        arguments:
+            $moderatorRole: '%sulu_forum.moderator_role%'
+
+    Manuxi\SuluForumBundle\EventSubscriber\:
+        resource: '../../EventSubscriber/'
+
+    Manuxi\SuluForumBundle\Twig\ForumTwigExtension:
+        arguments:
+            $baseTemplate: '%sulu_forum.base_template%'
+
+    Manuxi\SuluForumBundle\Controller\Website\:
+        resource: '../../Controller/Website/'
+        tags: ['controller.service_arguments']
