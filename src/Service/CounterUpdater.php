@@ -69,7 +69,7 @@ class CounterUpdater
         $posts = $this->entityManager->getClassMetadata(Post::class)->getTableName();
 
         $connection->executeStatement(
-            sprintf(
+            \sprintf(
                 'UPDATE %1$s SET reply_count = (SELECT COUNT(*) FROM %2$s p WHERE p.topic_id = %1$s.id AND p.visibility = ? AND p.is_first = 0) WHERE id = ?',
                 $topics,
                 $posts

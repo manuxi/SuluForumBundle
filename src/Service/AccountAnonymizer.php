@@ -43,10 +43,24 @@ class AccountAnonymizer
                 ->setParameter('user', $user)->execute();
         }
 
-        // The loaded objects are outdated now.
-        $this->entityManager->clear(Post::class);
-        $this->entityManager->clear(Topic::class);
-        $this->entityManager->clear(PostRevision::class);
-        $this->entityManager->clear(MemberProfile::class);
+        $this->refreshLoadedObjects();
+    }
+
+    /**
+     * The UPDATE statements above bypass the objects which are already loaded: reload them, and forget the profile
+     * which was deleted.
+     */
+    private function refreshLoadedObjects(): void
+    {
+        $identityMap = $this->entityManager->getUnitOfWork()->getIdentityMap();
+
+        foreach ([Post::class, Topic::class, PostRevision::class] as $class) {
+            foreach ($identityMap[$class] ?? [] as $object) {
+                $this->entityManager->refresh($object);
+            }
+        }
+        foreach ($identityMap[MemberProfile::class] ?? [] as $profile) {
+            $this->entityManager->detach($profile);
+        }
     }
 }

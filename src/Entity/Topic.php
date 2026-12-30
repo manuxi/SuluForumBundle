@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Manuxi\SuluForumBundle\Model\TopicState;
 use Manuxi\SuluForumBundle\Model\TopicType;
@@ -54,10 +55,10 @@ class Topic
     private string $authorName;
 
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $createdAt;
+    private DateTimeImmutable $createdAt;
 
     #[ORM\Column(name: 'last_post_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $lastPostAt;
+    private DateTimeImmutable $lastPostAt;
 
     #[ORM\Column(name: 'last_post_author_name', type: 'string', length: 100, nullable: true)]
     private ?string $lastPostAuthorName = null;
@@ -90,7 +91,7 @@ class Topic
         TopicType $type,
         ?UserInterface $author,
         string $authorName,
-        ?\DateTimeImmutable $createdAt = null,
+        ?DateTimeImmutable $createdAt = null,
     ) {
         $this->category = $category;
         $this->title = $title;
@@ -98,7 +99,7 @@ class Topic
         $this->type = $type;
         $this->author = $author;
         $this->authorName = $authorName;
-        $this->createdAt = $createdAt ?? new \DateTimeImmutable();
+        $this->createdAt = $createdAt ?? new DateTimeImmutable();
         $this->lastPostAt = $this->createdAt;
     }
 
@@ -203,12 +204,12 @@ class Topic
         return $this->authorName;
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
+    public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function getLastPostAt(): \DateTimeImmutable
+    public function getLastPostAt(): DateTimeImmutable
     {
         return $this->lastPostAt;
     }

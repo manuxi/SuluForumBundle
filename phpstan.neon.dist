@@ -6,3 +6,8 @@ parameters:
     excludePaths:
         - tests/App/var (?)
     tmpDir: var/cache/phpstan
+    ignoreErrors:
+        # Doctrine fills the id and the columns which are nullable in the database (ON DELETE SET NULL).
+        -
+            identifier: property.unusedType
+            path: src/Entity

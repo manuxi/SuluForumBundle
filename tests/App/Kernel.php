@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Manuxi\SuluForumBundle\Tests\App;
 
 use Manuxi\SuluForumBundle\SuluForumBundle;
+use ReflectionClass;
 use Sulu\Bundle\AudienceTargetingBundle\SuluAudienceTargetingBundle;
 use Sulu\Bundle\TestBundle\Kernel\SuluTestKernel;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -38,7 +39,7 @@ class Kernel extends SuluTestKernel
     {
         $parameters = parent::getKernelParameters();
 
-        $gedmoReflection = new \ReflectionClass(\Gedmo\Exception::class);
+        $gedmoReflection = new ReflectionClass(\Gedmo\Exception::class);
         $parameters['gedmo_directory'] = \dirname((string) $gedmoReflection->getFileName());
 
         return $parameters;

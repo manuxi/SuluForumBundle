@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Manuxi\SuluForumBundle\Model\PostFormat;
 use Manuxi\SuluForumBundle\Repository\PostRevisionRepository;
@@ -41,9 +42,9 @@ class PostRevision
     private string $editorName;
 
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $createdAt;
+    private DateTimeImmutable $createdAt;
 
-    public function __construct(Post $post, ?UserInterface $editor, string $editorName, \DateTimeImmutable $createdAt)
+    public function __construct(Post $post, ?UserInterface $editor, string $editorName, DateTimeImmutable $createdAt)
     {
         $this->post = $post;
         $this->body = $post->getBody();
@@ -83,7 +84,7 @@ class PostRevision
         return $this->editorName;
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
+    public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }

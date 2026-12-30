@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Tests\Functional;
 
+use DateTimeImmutable;
 use Manuxi\SuluForumBundle\Entity\Category;
 use Manuxi\SuluForumBundle\Entity\Post;
 use Manuxi\SuluForumBundle\Entity\Topic;
@@ -244,7 +245,7 @@ class AccessControlTest extends ForumKernelTestCase
     {
         $banned = $this->createMember('banned');
         $profile = $this->em->getRepository(\Manuxi\SuluForumBundle\Entity\MemberProfile::class)->findOneBy(['user' => $banned]);
-        $profile?->ban(new \DateTimeImmutable('+1 day'), 'test');
+        $profile?->ban(new DateTimeImmutable('+1 day'), 'test');
         $this->em->flush();
 
         $this->loginAs($banned);

@@ -52,7 +52,7 @@ class TopicRepository extends ServiceEntityRepository
         }
 
         /** @var list<Topic> $items */
-        $items = array_values(iterator_to_array(new Paginator($qb, false), false));
+        $items = iterator_to_array(new Paginator($qb, false), false);
 
         return new Page($items, $page, $perPage, $total);
     }

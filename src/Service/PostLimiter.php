@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Service;
 
+use DateTimeImmutable;
 use Manuxi\SuluForumBundle\Exception\RateLimitExceededException;
 use Manuxi\SuluForumBundle\Repository\PostRepository;
 use Sulu\Component\Security\Authentication\UserInterface;
@@ -24,9 +25,9 @@ class PostLimiter
     /**
      * @throws RateLimitExceededException
      */
-    public function assertAllowed(UserInterface $user, bool $newTopic, ?\DateTimeImmutable $now = null): void
+    public function assertAllowed(UserInterface $user, bool $newTopic, ?DateTimeImmutable $now = null): void
     {
-        $now ??= new \DateTimeImmutable();
+        $now ??= new DateTimeImmutable();
 
         if ($this->minSecondsBetweenPosts > 0) {
             $latest = $this->posts->findLatestCreatedAtByAuthor($user);

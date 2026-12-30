@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Manuxi\SuluForumBundle\Model\PostFormat;
 use Manuxi\SuluForumBundle\Model\Visibility;
@@ -52,10 +53,10 @@ class Post
     private bool $first = false;
 
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $createdAt;
+    private DateTimeImmutable $createdAt;
 
     #[ORM\Column(name: 'edited_at', type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeImmutable $editedAt = null;
+    private ?DateTimeImmutable $editedAt = null;
 
     public function __construct(
         Topic $topic,
@@ -65,7 +66,7 @@ class Post
         PostFormat $format,
         string $bodyHtml,
         bool $first = false,
-        ?\DateTimeImmutable $createdAt = null,
+        ?DateTimeImmutable $createdAt = null,
     ) {
         $this->topic = $topic;
         $this->author = $author;
@@ -74,7 +75,7 @@ class Post
         $this->format = $format;
         $this->bodyHtml = $bodyHtml;
         $this->first = $first;
-        $this->createdAt = $createdAt ?? new \DateTimeImmutable();
+        $this->createdAt = $createdAt ?? new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -117,7 +118,7 @@ class Post
         return $this->bodyHtml;
     }
 
-    public function edit(string $body, string $bodyHtml, \DateTimeImmutable $now): self
+    public function edit(string $body, string $bodyHtml, DateTimeImmutable $now): self
     {
         $this->body = $body;
         $this->bodyHtml = $bodyHtml;
@@ -143,12 +144,12 @@ class Post
         return $this->first;
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
+    public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function getEditedAt(): ?\DateTimeImmutable
+    public function getEditedAt(): ?DateTimeImmutable
     {
         return $this->editedAt;
     }

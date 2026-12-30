@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Manuxi\SuluForumBundle\Repository\MemberProfileRepository;
 use Sulu\Component\Security\Authentication\UserInterface;
@@ -42,7 +43,7 @@ class MemberProfile
     private bool $moderator = false;
 
     #[ORM\Column(name: 'banned_until', type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeImmutable $bannedUntil = null;
+    private ?DateTimeImmutable $bannedUntil = null;
 
     #[ORM\Column(name: 'ban_reason', type: 'string', length: 255, nullable: true)]
     private ?string $banReason = null;
@@ -51,13 +52,13 @@ class MemberProfile
     private int $postCount = 0;
 
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $createdAt;
+    private DateTimeImmutable $createdAt;
 
     public function __construct(UserInterface $user, string $displayName)
     {
         $this->user = $user;
         $this->displayName = $displayName;
-        $this->createdAt = new \DateTimeImmutable();
+        $this->createdAt = new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -106,7 +107,7 @@ class MemberProfile
         return $this;
     }
 
-    public function getBannedUntil(): ?\DateTimeImmutable
+    public function getBannedUntil(): ?DateTimeImmutable
     {
         return $this->bannedUntil;
     }
@@ -116,7 +117,7 @@ class MemberProfile
         return $this->banReason;
     }
 
-    public function ban(\DateTimeImmutable $until, ?string $reason = null): self
+    public function ban(DateTimeImmutable $until, ?string $reason = null): self
     {
         $this->bannedUntil = $until;
         $this->banReason = $reason;
@@ -132,9 +133,9 @@ class MemberProfile
         return $this;
     }
 
-    public function isBanned(?\DateTimeImmutable $now = null): bool
+    public function isBanned(?DateTimeImmutable $now = null): bool
     {
-        return null !== $this->bannedUntil && $this->bannedUntil > ($now ?? new \DateTimeImmutable());
+        return null !== $this->bannedUntil && $this->bannedUntil > ($now ?? new DateTimeImmutable());
     }
 
     public function getPostCount(): int
@@ -142,7 +143,7 @@ class MemberProfile
         return $this->postCount;
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
+    public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }

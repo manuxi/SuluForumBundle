@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Service;
 
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Manuxi\SuluForumBundle\Content\ContentRenderer;
 use Manuxi\SuluForumBundle\Entity\Category;
@@ -53,7 +54,7 @@ class ForumService
         ?string $subjectType = null,
         ?string $subjectId = null,
     ): Topic {
-        $title = trim((string) preg_replace('/\s+/u', ' ', $title));
+        $title = $this->normalizeTitle($title);
         $body = $this->normalizeBody($body);
         $errors = $this->validateTitle($title) + $this->validateBody($body);
         $profile = $this->requireProfile($user);
@@ -64,7 +65,7 @@ class ForumService
         $this->limiter->assertAllowed($user, true);
 
         $visibility = $this->visibilityPolicy->visibilityForNewPost($profile, true);
-        $now = new \DateTimeImmutable();
+        $now = new DateTimeImmutable();
 
         $topic = new Topic($category, $title, $this->slugify($title), $type, $user, $profile->getDisplayName(), $now);
         $topic->setVisibility($visibility)->setSubject($subjectType, $subjectId);
@@ -131,7 +132,7 @@ class ForumService
         $topic = $post->getTopic();
         $newTitle = null;
         if ($post->isFirst() && null !== $title) {
-            $newTitle = trim((string) preg_replace('/\s+/u', ' ', $title));
+            $newTitle = $this->normalizeTitle($title);
             $errors += $this->validateTitle($newTitle);
         }
         if ([] !== $errors) {
@@ -139,7 +140,7 @@ class ForumService
         }
 
         $profile = $this->profiles->find($editor);
-        $now = new \DateTimeImmutable();
+        $now = new DateTimeImmutable();
 
         $this->entityManager->wrapInTransaction(function () use ($post, $editor, $profile, $body, $newTitle, $topic, $now): void {
             $this->entityManager->persist(new PostRevision($post, $editor, $profile?->getDisplayName() ?? '', $now));
@@ -187,6 +188,12 @@ class ForumService
         }
 
         return $profile;
+    }
+
+    private function normalizeTitle(string $title): string
+    {
+        // Control characters and line breaks become one space.
+        return trim((string) preg_replace('/[\s\x00-\x1F\x7F]+/u', ' ', $title));
     }
 
     private function normalizeBody(string $body): string

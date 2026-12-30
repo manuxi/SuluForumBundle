@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Exception;
 
+use DomainException;
+
 /**
  * The submitted data is not valid. The messages are translation keys of the domain "sulu_forum".
  */
-class ForumValidationException extends \DomainException
+class ForumValidationException extends DomainException
 {
     /**
      * @param array<string, array<string, scalar>> $errors translation key => parameters

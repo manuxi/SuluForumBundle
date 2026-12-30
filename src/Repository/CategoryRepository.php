@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Repository;
 
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Manuxi\SuluForumBundle\Entity\Category;
@@ -71,7 +72,7 @@ class CategoryRepository extends ServiceEntityRepository
      *
      * @param list<Category> $categories
      *
-     * @return array<int, array{topics: int, posts: int, lastPostAt: ?\DateTimeImmutable}>
+     * @return array<int, array{topics: int, posts: int, lastPostAt: ?DateTimeImmutable}>
      */
     public function getStatistics(array $categories): array
     {
@@ -101,7 +102,7 @@ class CategoryRepository extends ServiceEntityRepository
             $stats[(int) $row['category']] = [
                 'topics' => $topics,
                 'posts' => $topics + (int) $row['replies'],
-                'lastPostAt' => null !== $row['last'] ? new \DateTimeImmutable($row['last']) : null,
+                'lastPostAt' => null !== $row['last'] ? new DateTimeImmutable($row['last']) : null,
             ];
         }
 

@@ -101,6 +101,9 @@ abstract class ForumKernelTestCase extends SuluTestCase
         return $this->client->submit($form);
     }
 
+    /**
+     * @phpstan-impure
+     */
     protected function code(): int
     {
         return $this->client->getResponse()->getStatusCode();

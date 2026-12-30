@@ -87,7 +87,7 @@ class TopicController extends AbstractForumController
             $form = [
                 'title' => $this->text($request, 'title'),
                 'body' => $this->text($request, 'body'),
-                'type' => TopicType::tryFrom($this->text($request, 'type'))?->value ?? TopicType::Question->value,
+                'type' => (TopicType::tryFrom($this->text($request, 'type')) ?? TopicType::Question)->value,
             ];
 
             if ('preview' === $request->request->get('action')) {

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use InvalidArgumentException;
 use Manuxi\SuluForumBundle\Repository\CategoryRepository;
 
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
@@ -43,7 +45,7 @@ class Category
     private bool $closed = false;
 
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $createdAt;
+    private DateTimeImmutable $createdAt;
 
     public function __construct(string $webspaceKey, string $locale, string $name, string $slug)
     {
@@ -51,7 +53,7 @@ class Category
         $this->locale = $locale;
         $this->name = $name;
         $this->slug = $slug;
-        $this->createdAt = new \DateTimeImmutable();
+        $this->createdAt = new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -70,7 +72,7 @@ class Category
     public function setParent(?self $parent): self
     {
         if (null !== $parent && null !== $parent->getParent()) {
-            throw new \InvalidArgumentException('Forum categories have at most two levels.');
+            throw new InvalidArgumentException('Forum categories have at most two levels.');
         }
 
         $this->parent = $parent;
@@ -148,7 +150,7 @@ class Category
         return $this;
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
+    public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Exception;
 
+use RuntimeException;
+
 /**
  * A member writes too much in a short time.
  */
-class RateLimitExceededException extends \RuntimeException
+class RateLimitExceededException extends RuntimeException
 {
     public function __construct(private readonly string $translationKey, private readonly int $retryAfter)
     {

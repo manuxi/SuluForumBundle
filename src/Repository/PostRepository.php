@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Manuxi\SuluForumBundle\Repository;
 
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Manuxi\SuluForumBundle\Entity\Post;
@@ -72,7 +73,7 @@ class PostRepository extends ServiceEntityRepository
         return null !== $post && $post->getTopic()->getId() === $topic->getId() ? $post : null;
     }
 
-    public function countByAuthorSince(UserInterface $author, \DateTimeImmutable $since): int
+    public function countByAuthorSince(UserInterface $author, DateTimeImmutable $since): int
     {
         return (int) $this->createQueryBuilder('p')
             ->select('COUNT(p.id)')
@@ -84,7 +85,7 @@ class PostRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    public function countTopicsByAuthorSince(UserInterface $author, \DateTimeImmutable $since): int
+    public function countTopicsByAuthorSince(UserInterface $author, DateTimeImmutable $since): int
     {
         return (int) $this->createQueryBuilder('p')
             ->select('COUNT(p.id)')
@@ -97,7 +98,7 @@ class PostRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    public function findLatestCreatedAtByAuthor(UserInterface $author): ?\DateTimeImmutable
+    public function findLatestCreatedAtByAuthor(UserInterface $author): ?DateTimeImmutable
     {
         $value = $this->createQueryBuilder('p')
             ->select('MAX(p.createdAt)')
@@ -106,7 +107,7 @@ class PostRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
 
-        return null !== $value ? new \DateTimeImmutable((string) $value) : null;
+        return null !== $value ? new DateTimeImmutable((string) $value) : null;
     }
 
     /**
