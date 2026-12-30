@@ -1,0 +1,8 @@
+# Import with a prefix in the application, for example config/routes_website.yaml:
+#
+#   sulu_forum:
+#       resource: '@SuluForumBundle/Resources/config/routes_website.yaml'
+#       prefix: /forum
+sulu_forum_website:
+    resource: '../../Controller/Website/'
+    type: attribute

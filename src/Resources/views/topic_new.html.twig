@@ -1,0 +1,39 @@
+{% extends sulu_forum_base_template %}
+
+{% block title %}{{ 'forum.new_topic'|trans({}, 'sulu_forum') }} – {{ category.name }}{% endblock %}
+
+{% block content %}
+    <div class="forum forum-topic-new">
+        <nav aria-label="{{ 'forum.breadcrumb'|trans({}, 'sulu_forum') }}">
+            <a href="{{ path('sulu_forum_index') }}">{{ 'forum.title'|trans({}, 'sulu_forum') }}</a>
+            › <a href="{{ path('sulu_forum_category', {slug: category.slug}) }}">{{ category.name }}</a>
+        </nav>
+
+        <h1>{{ 'forum.new_topic'|trans({}, 'sulu_forum') }}</h1>
+
+        {% include '@SuluForum/partials/_errors.html.twig' %}
+
+        <form method="post" action="{{ path('sulu_forum_topic_new', {slug: category.slug}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+            {{ forum_form_guard() }}
+
+            <p>
+                <label for="forum-title">{{ 'forum.form.title'|trans({}, 'sulu_forum') }}</label><br>
+                <input id="forum-title" type="text" name="title" value="{{ form.title }}" size="70" maxlength="150" required minlength="3">
+            </p>
+            <fieldset>
+                <legend>{{ 'forum.form.kind'|trans({}, 'sulu_forum') }}</legend>
+                {% for type in types %}
+                    <label><input type="radio" name="type" value="{{ type.value }}"{% if form.type == type.value %} checked{% endif %}> {{ ('forum.type.' ~ type.value)|trans({}, 'sulu_forum') }}</label>
+                {% endfor %}
+            </fieldset>
+
+            {% include '@SuluForum/partials/_editor.html.twig' with {body: form.body, field_id: 'forum-body', preview: preview} %}
+
+            <p>
+                <button type="submit" name="action" value="save">{{ 'forum.form.send'|trans({}, 'sulu_forum') }}</button>
+                <button type="submit" name="action" value="preview" formnovalidate>{{ 'forum.form.show_preview'|trans({}, 'sulu_forum') }}</button>
+            </p>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,67 @@
+forum.title: Forum
+forum.no_categories: There are no categories yet.
+forum.category: Category
+forum.topics: Topics
+forum.posts: Posts
+forum.last_activity: Last activity
+forum.closed: closed
+forum.topic: Topic
+forum.replies: Replies
+forum.views: Views
+forum.pinned: Pinned
+forum.solved: Solved
+forum.question: Question
+forum.locked: Locked
+forum.by: by
+forum.new_topic: Start a new topic
+forum.category_closed: This category is closed for new topics.
+forum.login_to_write: Please sign in to write in the forum.
+forum.sort_by: Sort by
+forum.sort.latest: Latest activity
+forum.sort.newest: Newest
+forum.sort.replies: Most replies
+forum.sort.views: Most views
+forum.no_topics: There are no topics here yet.
+forum.breadcrumb: You are here
+forum.pagination: Pages
+forum.previous: Previous
+forum.next: Next
+forum.page_of: Page %page% of %pages%
+forum.jump_to_solution: Jump to the solution
+forum.solution: Solution
+forum.edited_at: Edited on %date%
+forum.edit: Edit
+forum.edit_post: Edit post
+forum.mark_solved: This solves it
+forum.reopen: Mark as not solved
+forum.reply: Reply
+forum.topic_locked: This topic is locked, nobody can reply.
+forum.choose_name_first: Please choose a name for the forum first.
+forum.removed_member: Removed member
+forum.guard_label: Leave this field empty
+forum.form.text: Text
+forum.form.markdown_help: 'You can format with Markdown: **bold**, *italic*, `code`, lists with "-" and quotes with ">". HTML is not allowed and is shown as plain text.'
+forum.form.preview: Preview
+forum.form.send: Post
+forum.form.show_preview: Preview
+forum.form.save: Save
+forum.form.cancel: Cancel
+forum.form.title: Title
+forum.form.kind: Kind of topic
+forum.type.question: Question
+forum.type.discussion: Discussion
+forum.profile.title: Your forum name
+forum.profile.intro: 'This name is shown next to your posts. Your login name and e-mail address stay private. Once you have written a post, the name can no longer be changed.'
+forum.profile.display_name: Forum name
+forum.profile.save: Save
+forum.error.title_length: 'The title needs %min% to %max% characters.'
+forum.error.body_length: 'The text needs %min% to %max% characters.'
+forum.error.profile_missing: Please choose a forum name first.
+forum.error.too_fast: 'You are writing too fast. Please wait %seconds% seconds.'
+forum.error.too_many_posts: 'You have reached the hourly limit of posts. Please try again later.'
+forum.error.too_many_topics: 'You have reached the daily limit of new topics. Please try again tomorrow.'
+forum.error.name_length: 'The name needs %min% to %max% characters.'
+forum.error.name_chars: 'The name may only contain letters, digits, spaces and the characters _ . -'
+forum.error.name_taken: This name is already taken.
+forum.error.name_locked: The name can not be changed after you wrote a post.
+forum.error.solve_invalid: This post can not be marked as the solution.

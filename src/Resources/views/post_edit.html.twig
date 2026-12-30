@@ -1,0 +1,37 @@
+{% extends sulu_forum_base_template %}
+
+{% block title %}{{ 'forum.edit_post'|trans({}, 'sulu_forum') }} – {{ topic.title }}{% endblock %}
+
+{% block content %}
+    <div class="forum forum-post-edit">
+        <nav aria-label="{{ 'forum.breadcrumb'|trans({}, 'sulu_forum') }}">
+            <a href="{{ path('sulu_forum_index') }}">{{ 'forum.title'|trans({}, 'sulu_forum') }}</a>
+            › <a href="{{ path('sulu_forum_category', {slug: topic.category.slug}) }}">{{ topic.category.name }}</a>
+            › <a href="{{ path('sulu_forum_topic', {id: topic.id, slug: topic.slug}) }}">{{ topic.title }}</a>
+        </nav>
+
+        <h1>{{ 'forum.edit_post'|trans({}, 'sulu_forum') }}</h1>
+
+        {% include '@SuluForum/partials/_errors.html.twig' %}
+
+        <form method="post" action="{{ path('sulu_forum_post_edit', {id: post.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+            {{ forum_form_guard() }}
+
+            {% if post.first %}
+                <p>
+                    <label for="forum-title">{{ 'forum.form.title'|trans({}, 'sulu_forum') }}</label><br>
+                    <input id="forum-title" type="text" name="title" value="{{ form.title }}" size="70" maxlength="150" required minlength="3">
+                </p>
+            {% endif %}
+
+            {% include '@SuluForum/partials/_editor.html.twig' with {body: form.body, field_id: 'forum-body', preview: preview} %}
+
+            <p>
+                <button type="submit" name="action" value="save">{{ 'forum.form.save'|trans({}, 'sulu_forum') }}</button>
+                <button type="submit" name="action" value="preview" formnovalidate>{{ 'forum.form.show_preview'|trans({}, 'sulu_forum') }}</button>
+                <a href="{{ path('sulu_forum_topic', {id: topic.id, slug: topic.slug}) }}">{{ 'forum.form.cancel'|trans({}, 'sulu_forum') }}</a>
+            </p>
+        </form>
+    </div>
+{% endblock %}

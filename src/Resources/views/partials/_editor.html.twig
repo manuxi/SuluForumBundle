@@ -1,0 +1,12 @@
+{# Expects: body, field_id, preview (nullable). The text is Markdown, raw HTML is shown as text. #}
+<p>
+    <label for="{{ field_id }}">{{ 'forum.form.text'|trans({}, 'sulu_forum') }}</label><br>
+    <textarea id="{{ field_id }}" name="body" rows="10" cols="70" required minlength="2">{{ body }}</textarea>
+</p>
+<p class="forum-help">{{ 'forum.form.markdown_help'|trans({}, 'sulu_forum') }}</p>
+{% if preview is not null %}
+    <div class="forum-preview">
+        <h3>{{ 'forum.form.preview'|trans({}, 'sulu_forum') }}</h3>
+        <div class="forum-post-body">{{ preview|raw }}</div>
+    </div>
+{% endif %}

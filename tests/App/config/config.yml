@@ -1,0 +1,20 @@
+framework:
+    profiler: { enabled: true, collect: false }
+
+doctrine:
+    orm:
+        mappings:
+            gedmo_tree:
+                type: xml
+                prefix: Gedmo\Tree\Entity
+                dir: "%gedmo_directory%/Tree/Entity"
+                alias: GedmoTree
+                is_bundle: false
+
+sulu_forum:
+    default_webspace: ~
+    limits:
+        min_seconds_between_posts: 0
+        posts_per_hour: 0
+        topics_per_day: 0
+        min_form_seconds: 0

@@ -1,0 +1,67 @@
+forum.title: Forum
+forum.no_categories: Es gibt noch keine Kategorien.
+forum.category: Kategorie
+forum.topics: Themen
+forum.posts: Beiträge
+forum.last_activity: Letzte Aktivität
+forum.closed: geschlossen
+forum.topic: Thema
+forum.replies: Antworten
+forum.views: Aufrufe
+forum.pinned: Angeheftet
+forum.solved: Gelöst
+forum.question: Frage
+forum.locked: Gesperrt
+forum.by: von
+forum.new_topic: Neues Thema eröffnen
+forum.category_closed: In dieser Kategorie können keine neuen Themen eröffnet werden.
+forum.login_to_write: Bitte melde dich an, um im Forum zu schreiben.
+forum.sort_by: Sortieren nach
+forum.sort.latest: Letzte Aktivität
+forum.sort.newest: Neueste
+forum.sort.replies: Meiste Antworten
+forum.sort.views: Meiste Aufrufe
+forum.no_topics: Hier gibt es noch keine Themen.
+forum.breadcrumb: Du bist hier
+forum.pagination: Seiten
+forum.previous: Zurück
+forum.next: Weiter
+forum.page_of: Seite %page% von %pages%
+forum.jump_to_solution: Zur Lösung springen
+forum.solution: Lösung
+forum.edited_at: Bearbeitet am %date%
+forum.edit: Bearbeiten
+forum.edit_post: Beitrag bearbeiten
+forum.mark_solved: Das löst es
+forum.reopen: Als ungelöst markieren
+forum.reply: Antworten
+forum.topic_locked: Dieses Thema ist gesperrt, es kann niemand antworten.
+forum.choose_name_first: Bitte wähle zuerst einen Namen für das Forum.
+forum.removed_member: Gelöschtes Mitglied
+forum.guard_label: Dieses Feld bitte leer lassen
+forum.form.text: Text
+forum.form.markdown_help: 'Du kannst mit Markdown formatieren: **fett**, *kursiv*, `Code`, Listen mit "-" und Zitate mit ">". HTML ist nicht erlaubt und wird als normaler Text angezeigt.'
+forum.form.preview: Vorschau
+forum.form.send: Absenden
+forum.form.show_preview: Vorschau
+forum.form.save: Speichern
+forum.form.cancel: Abbrechen
+forum.form.title: Titel
+forum.form.kind: Art des Themas
+forum.type.question: Frage
+forum.type.discussion: Diskussion
+forum.profile.title: Dein Name im Forum
+forum.profile.intro: 'Dieser Name steht bei deinen Beiträgen. Dein Anmeldename und deine E-Mail-Adresse bleiben privat. Sobald du einen Beitrag geschrieben hast, kann der Name nicht mehr geändert werden.'
+forum.profile.display_name: Name im Forum
+forum.profile.save: Speichern
+forum.error.title_length: 'Der Titel braucht %min% bis %max% Zeichen.'
+forum.error.body_length: 'Der Text braucht %min% bis %max% Zeichen.'
+forum.error.profile_missing: Bitte wähle zuerst einen Namen für das Forum.
+forum.error.too_fast: 'Du schreibst zu schnell. Bitte warte %seconds% Sekunden.'
+forum.error.too_many_posts: 'Du hast die Grenze für Beiträge pro Stunde erreicht. Bitte versuche es später wieder.'
+forum.error.too_many_topics: 'Du hast die Grenze für neue Themen pro Tag erreicht. Bitte versuche es morgen wieder.'
+forum.error.name_length: 'Der Name braucht %min% bis %max% Zeichen.'
+forum.error.name_chars: 'Der Name darf nur Buchstaben, Ziffern, Leerzeichen und die Zeichen _ . - enthalten.'
+forum.error.name_taken: Dieser Name ist schon vergeben.
+forum.error.name_locked: Der Name kann nach dem ersten Beitrag nicht mehr geändert werden.
+forum.error.solve_invalid: Dieser Beitrag kann nicht als Lösung markiert werden.
