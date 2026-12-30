@@ -61,6 +61,10 @@ Lass die Formularfelder (`_token`, `body`, `title`, `type`, `action`, `display_n
 
 Gib `post.body` oder `post.bodyHtml` nie direkt mit `|raw` aus, sondern mit `|forum_post_html`.
 
+## Strenge Content-Security-Policy
+
+Die Vorlagen des Bundles enthalten keine Inline-Skripte, keine `style`-Attribute und keine `<style>`-Blöcke und laufen daher auch mit einer strengen Content-Security-Policy. Das Bundle liefert kein CSS mit: Die Klassen (`forum-post`, `forum-post-best`, `forum-errors`, `forum-preview`, `forum-button`, ...) gestaltest du im eigenen Stylesheet. Das Falle-Feld des Spam-Schutzes (`div.forum-guard`) wird mit dem Attribut `hidden` versteckt und braucht kein CSS.
+
 ## Übersetzungen
 
 Die Texte stehen in der Übersetzungsdomäne `sulu_forum` (Deutsch und Englisch). Einzelne Schlüssel überschreibst du in

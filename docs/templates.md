@@ -60,6 +60,10 @@ Keep the form fields (`_token`, `body`, `title`, `type`, `action`, `display_name
 
 Never print `post.body` or `post.bodyHtml` directly with `|raw`: use `|forum_post_html`.
 
+## Strict Content-Security-Policy
+
+The bundle templates contain no inline scripts, no `style` attributes and no `<style>` blocks, so they work with a strict Content-Security-Policy. The bundle ships no CSS: style the classes (`forum-post`, `forum-post-best`, `forum-errors`, `forum-preview`, `forum-button`, ...) in your own stylesheet. The trap field of the spam guard (`div.forum-guard`) is hidden with the `hidden` attribute and needs no CSS.
+
 ## Translations
 
 The texts are in the translation domain `sulu_forum` (German and English). Override single keys in

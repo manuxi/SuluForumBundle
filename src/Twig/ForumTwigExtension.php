@@ -67,11 +67,12 @@ class ForumTwigExtension extends AbstractExtension implements GlobalsInterface
 
     /**
      * Hidden fields of the spam guard: an empty trap field and the signed time stamp.
+     * The trap is hidden with the `hidden` attribute, not with an inline style, so a strict Content-Security-Policy does not show it.
      */
     public function formGuardFields(): string
     {
         return \sprintf(
-            '<div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>%1$s <input type="text" name="%2$s" value="" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="%3$s" value="%4$s">',
+            '<div class="forum-guard" hidden aria-hidden="true"><label>%1$s <input type="text" name="%2$s" value="" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="%3$s" value="%4$s">',
             htmlspecialchars($this->translator->trans('forum.guard_label', [], 'sulu_forum'), \ENT_QUOTES),
             FormGuard::HONEYPOT_FIELD,
             FormGuard::TIME_FIELD,

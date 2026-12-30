@@ -39,6 +39,23 @@ class ContentSecurityTest extends ForumKernelTestCase
         $this->assertStringContainsString('&lt;script&gt;', $content);
     }
 
+    public function testFormsNeedNoInlineStylesOrScriptsForAStrictContentSecurityPolicy(): void
+    {
+        $this->createCategory('general');
+        $this->loginAs($this->createMember('writer'));
+
+        $this->get('/category/general/new');
+        $this->assertSame(200, $this->code());
+        $content = (string) $this->client->getResponse()->getContent();
+        $crawler = $this->client->getCrawler();
+
+        $this->assertSame(0, $crawler->filter('[style]')->count(), 'Inline styles are blocked by a strict CSP.');
+        $this->assertSame(0, $crawler->filter('script, style')->count());
+        $this->assertStringNotContainsString(' onclick=', $content);
+        // The trap field of the spam guard must not depend on CSS: its container carries the hidden attribute.
+        $this->assertSame(1, $crawler->filter('div[hidden] input[name=website_url]')->count());
+    }
+
     public function testReplyWithScriptIsHarmless(): void
     {
         $category = $this->createCategory('general');
